@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ভটভটি ধান ও আটা মিল – চালিয়ে দেখুন</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap">
+<style>
+:root{--paper:#f5f7fa;--card:#fff;--ink:#12263f;--mute:#4a5d75;--grid:#d5dde8;--eng:#f0b469;--rice:#86c3ae;--flour:#ecd277;--b1:#8a3b12;--b2:#7b3fa0;--dim:#c0392b;--steel:#cfd8e3;--hl:#1f5fa8;--on:#fff;--grain:#b8860b;--ok:#1b7f4b;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0e1824;--card:#15233a;--ink:#e8eef6;--mute:#a4b3c6;--grid:#243650;--eng:#b57a2c;--rice:#2f7a66;--flour:#a18a24;--b1:#e59a63;--b2:#c79cf0;--dim:#ff7d6e;--steel:#31445f;--hl:#3b82d6;--grain:#ffd36b;--ok:#5fd694}}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Hind Siliguri","Noto Sans Bengali","Kalpurush",sans-serif;line-height:1.55;font-size:18px}
+header{padding:16px 18px 4px;max-width:1300px;margin:auto}
+h1{font-size:clamp(22px,3.6vw,34px);margin:0}
+header p{margin:2px 0 0;color:var(--mute);font-size:17px}
+.bar{background:var(--paper);border-bottom:1px solid var(--grid);padding:8px 18px;z-index:5}
+@media(min-width:900px){.bar{position:sticky;top:env(safe-area-inset-top,0px)}}
+.bar>div{max-width:1300px;margin:auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bar>div+div{margin-top:8px}
+.lbl{color:var(--mute);font-size:16px}
+button{font:inherit;font-size:16px;padding:5px 13px;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);border-radius:6px;cursor:pointer}
+button[aria-selected=true],button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+button.go[aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:#fff}
+button:focus-visible,input:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+.zoom{margin-left:auto;display:flex;gap:8px;align-items:center;font-size:16px}
+#hudline{font-weight:700;color:var(--hl)}
+#msg{width:100%;font-size:16px;min-height:26px;color:var(--mute)}#msg.w{color:var(--dim);font-weight:600}
+.rb{width:110px;height:12px;border:1.5px solid var(--ink);border-radius:6px;overflow:hidden}.rb i{display:block;height:100%;width:0;background:var(--eng)}
+main{max-width:1300px;margin:auto;padding:12px 18px 40px}
+section{display:none}section.on{display:block}
+.view{background:var(--card);border:1.5px solid var(--ink);border-radius:4px;overflow:auto}
+.view svg{display:block;width:100%;height:auto}
+h2{font-size:23px;margin:4px 0 2px}.note{color:var(--mute);margin:0 0 8px;font-size:17px}
+.key{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:8px 18px}
+.key li{display:flex;gap:10px;align-items:flex-start}
+.key i{flex:none;width:28px;height:28px;border-radius:50%;background:var(--hl);color:var(--on);font-style:normal;font-weight:700;text-align:center;line-height:28px;font-size:16px}
+.key b{display:block;line-height:1.3}.key span{color:var(--mute);font-size:16px;line-height:1.4;display:block}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-top:22px}
+.facts div{border-left:4px solid var(--hl);padding:4px 12px;background:var(--card)}.facts b{display:block}
+svg text{font-family:"Hind Siliguri","Noto Sans Bengali",sans-serif;fill:var(--ink);font-size:18px}
+svg .b{font-weight:700}svg .s{font-size:15px;fill:var(--mute)}svg .d{fill:var(--dim);font-weight:700}svg .w{text-anchor:middle}
+svg .cn{fill:var(--on);font-weight:700;font-size:17px;text-anchor:middle}
+svg .hud{font-size:20px;font-weight:700;fill:var(--hl)}
+.o{fill:none;stroke:var(--ink);stroke-width:2.5}.f{fill:var(--steel);stroke:var(--ink);stroke-width:2.5}
+.e{fill:var(--eng);stroke:var(--ink);stroke-width:2.5}.r{fill:var(--rice);stroke:var(--ink);stroke-width:2.5}
+.a{fill:var(--flour);stroke:var(--ink);stroke-width:2.5}.l{stroke:var(--ink);stroke-width:1.4;fill:none}
+.dm{stroke:var(--dim);stroke-width:1.8;fill:none}.gd{fill:none;stroke:var(--dim);stroke-width:2;stroke-dasharray:9 6}
+.bt1,.bt2,.sh{fill:none;stroke-width:5;stroke-dasharray:14 8}.sh{stroke:var(--ink);stroke-width:6;stroke-dasharray:18 10}
+.bt1{stroke:var(--b1)}.bt2{stroke:var(--b2)}
+.tire{fill:none;stroke:var(--ink);stroke-width:16}
+.gnd{stroke:var(--mute);stroke-width:4;stroke-dasharray:34 24;fill:none}
+.tr{stroke:var(--ink);fill:none;opacity:.45;stroke-dasharray:5 15}
+.gn{fill:var(--grain);opacity:0}.sm{fill:var(--mute);opacity:0}
+@keyframes fall{0%{opacity:0;transform:translateY(0)}15%{opacity:1}85%{opacity:1}100%{opacity:0;transform:translateY(var(--dy))}}
+@keyframes puff{0%{opacity:.6;transform:translate(0,0) scale(.6)}100%{opacity:0;transform:translate(14px,-70px) scale(2.2)}}
+@keyframes vib{50%{transform:translate(1.4px,-1.2px)}}
+.on-r .g1,.on-f .g2{animation:fall 1.4s linear infinite}
+.on-e .sm{animation:puff 1.6s linear infinite}
+.on-e .eng{animation:vib .1s linear infinite}
+@media (prefers-reduced-motion:reduce){.gn,.sm,.eng{animation:none!important}}
+@media print{.bar{display:none}section{display:block!important;page-break-after:always}}
+</style>
+</head>
+<body>
+<header>
+<h1>ভটভটি ধান ও আটা ভাঙার ডুয়াল-মিল গাড়ি – চালিয়ে দেখুন</h1>
+<p>ইঞ্জিন চালু করুন, গিয়ার বদলান, ক্লাচ লিভার টানুন। সব দিকের ছবি একসাথে সেই অনুযায়ী চলবে।</p>
+</header>
+<div class="bar">
+<div><span class="lbl">দিক:</span><span id="tabs" role="tablist" style="display:contents"></span>
+<span class="zoom"><label for="z">বড় করুন</label><input id="z" type="range" min="100" max="260" value="100" step="10"><span id="zv">১০০%</span></span></div>
+<div><button id="bE" class="go" aria-pressed="false">ইঞ্জিন স্টার্ট</button>
+<label class="lbl" for="thr">থ্রটল</label><input id="thr" type="range" min="0" max="100" value="30"><span id="thv" class="lbl">৩০%</span>
+<span class="lbl">গিয়ার:</span><span id="gears" style="display:contents"></span>
+<span class="lbl">ক্লাচ লিভার:</span><button id="bR" aria-pressed="false">ধান মিল</button><button id="bF" aria-pressed="false">আটা মিল</button>
+<button id="bD">অটো ডেমো</button></div>
+<div><span id="hudline"></span><span class="rb" title="RPM"><i id="rbi"></i></span><span id="msg"></span></div>
+</div>
+<main>
+
+<section id="v1"><h2>১. বাম পাশ</h2><p class="note">সামনে বাঁয়ে। ১ম অংশ চালকের দিক, ২য় অংশ পেছনের মেশিন প্ল্যাটফর্ম। ডানের লাল মাপরেখায় হপারের মুখ।</p>
+<div class="view"><svg id="s1" viewBox="0 0 1200 720" role="img" aria-label="বাম পাশ">
+<defs>
+<g id="wh"><circle r="100" class="tire"/><circle r="84" class="o"/><circle r="64" class="o" stroke-width="1.5"/><circle r="14" class="f"/><path class="l" stroke-width="2" d="M0-64V-14M0 14V64M-64 0H-14M14 0H64M-45-45L-10-10M45 45L10 10M45-45L10-10M-45 45L-10 10"/></g>
+<g id="pu"><circle r="20" class="f"/><circle r="6" class="o"/><path class="l" stroke-width="2" d="M-20 0H20M0-20V20"/></g>
+</defs>
+<g id="sd">
+<g transform="translate(150 505) scale(.95)"><g class="wsp"><use href="#wh"/></g></g>
+<g transform="translate(1000 490) scale(1.1)"><g class="wsp"><use href="#wh"/></g></g>
+<path class="f" d="M905 400Q1000 355 1095 400L1080 410Q1000 375 920 410Z"/>
+<path class="f" d="M180 380L238 470H1060V492H215L160 400Z"/><rect class="f" x="230" y="470" width="830" height="22"/>
+<path class="o" d="M150 505L185 372M185 372L150 330M185 372L215 350"/><path class="o" stroke-width="7" d="M138 332L170 322"/>
+<circle class="f" cx="215" cy="350" r="7"/><circle class="f lv1" cx="132" cy="336" r="8"/><circle class="f lv2" cx="156" cy="322" r="8"/>
+<rect class="f" x="250" y="420" width="95" height="20" rx="8"/><path class="o" d="M295 440V470"/>
+<circle class="f" cx="305" cy="365" r="14"/><path class="o" stroke-width="9" d="M305 380V418L345 418"/><path class="o" stroke-width="7" d="M305 395L190 335"/>
+<path class="f" d="M355 385H415V430H355Z"/>
+<g class="eng"><rect class="e" x="420" y="360" width="125" height="110" rx="6"/><rect class="f" x="440" y="335" width="50" height="25"/><path class="o" d="M475 335V270H500" stroke-width="6"/><rect class="f" x="440" y="395" width="70" height="40"/></g>
+<circle class="sm" cx="506" cy="262" r="7"/><circle class="sm" cx="506" cy="262" r="7" style="animation-delay:.55s"/><circle class="sm" cx="506" cy="262" r="7" style="animation-delay:1.1s"/>
+<rect class="f" x="425" y="495" width="95" height="38" rx="4"/>
+<path class="sh" d="M520 514H1000"/><circle class="f" cx="1000" cy="490" r="26"/>
+<path class="r" d="M585 185H735L702 352H618Z"/><rect class="r" x="600" y="352" width="120" height="118"/>
+<path class="a" d="M772 265H880L858 392H794Z"/><rect class="a" x="780" y="392" width="95" height="78"/>
+<path class="r" d="M610 470L596 505H640L630 470Z"/><path class="r" d="M700 470L712 505H756L722 470Z"/><path class="a" d="M800 470L790 505H836L826 470Z"/>
+<path class="f" d="M588 520h50l-6 45h-38zM710 520h50l-6 45h-38zM790 520h50l-6 45h-38z"/>
+<g transform="translate(570 420) scale(2.2)"><g class="fw"><use href="#pu"/></g></g>
+<g transform="translate(660 425) scale(1.2)"><g class="pr"><use href="#pu"/></g></g>
+<g transform="translate(828 440)"><g class="pf"><use href="#pu"/></g></g>
+<path class="bt1" d="M570 372L660 405M570 468L660 445"/><path class="bt2" d="M570 378L828 420M570 462L828 460"/>
+<path class="f" d="M595 492H730V500H595z"/><path class="o" d="M730 500L748 545M595 500L580 545" stroke-dasharray="5 4"/>
+<path class="gd" d="M530 345H690V480H530Z"/>
+<circle class="gn g1" cx="640" cy="200" r="5" style="--dy:130px"/><circle class="gn g1" cx="670" cy="200" r="5" style="--dy:130px;animation-delay:.4s"/><circle class="gn g1" cx="700" cy="200" r="5" style="--dy:130px;animation-delay:.8s"/>
+<circle class="gn g1" cx="618" cy="486" r="5" style="--dy:70px;animation-delay:.2s"/><circle class="gn g1" cx="734" cy="486" r="5" style="--dy:70px;animation-delay:.6s"/>
+<circle class="gn g2" cx="810" cy="280" r="5" style="--dy:100px"/><circle class="gn g2" cx="840" cy="280" r="5" style="--dy:100px;animation-delay:.5s"/><circle class="gn g2" cx="812" cy="486" r="5" style="--dy:70px;animation-delay:.3s"/>
+<circle cx="305" cy="365" r="14" class="f"/>
+</g>
+<path class="gnd" data-g="1" d="M30 600H1170"/>
+</svg></div><ol class="key" id="kl"></ol></section>
+
+<section id="v2"><h2>২. ডান পাশ</h2><p class="note">চালকের উল্টো দিক (সামনে ডানে)। এখানেও চাকা, বেল্ট ও মিল একইভাবে চলে।</p>
+<div class="view"><svg id="s2" viewBox="0 0 1200 720" role="img" aria-label="ডান পাশ"><g id="sdr" transform="translate(1200 0) scale(-1 1)"></g><path class="gnd" data-g="-1" d="M30 600H1170"/></svg></div><ol class="key" id="kr"></ol></section>
+
+<section id="v3"><h2>৩. সামনের দৃশ্য</h2><p class="note">সামনের একটি চাকা, দুই পাশের ক্লাচ লিভার (নীল রঙ = টানা)। পেছনের হপার ডটেড দাগে।</p>
+<div class="view"><svg id="s3" viewBox="0 0 800 700" role="img" aria-label="সামনের দৃশ্য">
+<path class="gnd" data-g="0" d="M20 600H780"/>
+<rect class="f" x="85" y="380" width="55" height="220" rx="20"/><path class="tr trv" d="M112 388V596" stroke-width="44"/>
+<rect class="f" x="660" y="380" width="55" height="220" rx="20"/><path class="tr trv" d="M687 388V596" stroke-width="44"/>
+<rect class="f" x="70" y="470" width="660" height="24"/>
+<path class="r" d="M290 190H510L470 330H330Z" opacity=".55" stroke-dasharray="7 5"/><path class="a" d="M335 270H465L450 340H350Z" opacity=".55" stroke-dasharray="7 5"/>
+<g class="eng"><rect class="e" x="320" y="340" width="160" height="130" rx="8"/><circle class="f" cx="400" cy="405" r="30"/></g>
+<rect class="f" x="378" y="410" width="44" height="190" rx="18"/><path class="tr trv" d="M400 418V592" stroke-width="36"/>
+<path class="o" stroke-width="6" d="M400 410V330"/><path class="o" stroke-width="8" d="M230 320H570"/>
+<rect class="f lv1" x="190" y="305" width="60" height="30" rx="12"/><rect class="f lv2" x="550" y="305" width="60" height="30" rx="12"/>
+<circle class="f" cx="400" cy="372" r="22"/><path class="o" d="M250 335L230 270M550 335L570 270" stroke-width="5"/>
+</svg></div><ol class="key" id="kf"></ol></section>
+
+<section id="v4"><h2>৪. পেছনের দৃশ্য</h2><p class="note">দুটি পেছনের চাকা। ধান ও আটা ঢালা এবং চাল, কুঁড়া, আটা সংগ্রহ এ দিকে।</p>
+<div class="view"><svg id="s4" viewBox="0 0 800 700" role="img" aria-label="পেছনের দৃশ্য">
+<path class="gnd" data-g="0" d="M20 600H780"/>
+<rect class="f" x="70" y="380" width="55" height="220" rx="20"/><path class="tr trv" d="M97 388V596" stroke-width="44"/>
+<rect class="f" x="675" y="380" width="55" height="220" rx="20"/><path class="tr trv" d="M702 388V596" stroke-width="44"/>
+<rect class="f" x="50" y="470" width="700" height="24"/>
+<path class="r" d="M240 190H560L490 350H310Z"/><rect class="r" x="310" y="350" width="180" height="120"/>
+<path class="a" d="M290 300H510L470 400H330Z"/><rect class="a" x="340" y="400" width="120" height="70"/>
+<path class="a" d="M380 470L360 520H440L420 470Z"/><path class="f" d="M355 525h90l-8 75h-74z"/>
+<path class="r" d="M310 470L280 515H330ZM490 470L520 515H470Z"/><path class="f" d="M265 520h70l-6 80h-58zM465 520h70l-6 80h-58z"/>
+<path class="f" d="M730 497H790V505H730z"/><path class="o" d="M790 505L795 560" stroke-dasharray="5 4"/>
+<path class="dm" d="M30 190V600M18 190H42M18 600H42"/><path class="dm" stroke-dasharray="6 5" d="M30 190H240"/>
+<circle class="gn g1" cx="380" cy="215" r="5" style="--dy:110px"/><circle class="gn g1" cx="420" cy="215" r="5" style="--dy:110px;animation-delay:.6s"/><circle class="gn g2" cx="380" cy="320" r="5" style="--dy:60px;animation-delay:.3s"/>
+<text class="d" transform="translate(14 400) rotate(-90)" text-anchor="middle">≈ ৪.৫–৫ ফুট</text>
+</svg></div><ol class="key" id="kb"></ol></section>
+
+<section id="v5"><h2>৫. উপরের দৃশ্য</h2><p class="note">বাদামি বেল্ট = ধান মিল, বেগুনি বেল্ট = আটা মিল। ১ম অংশ চালকের দিক, ২য় অংশ মেশিন প্ল্যাটফর্ম।</p>
+<div class="view"><svg id="s5" viewBox="0 0 1200 640" role="img" aria-label="উপরের দৃশ্য">
+<path class="gnd" data-g="0" d="M0 0" />
+<rect class="f" x="55" y="262" width="190" height="36" rx="12"/><path class="tr trh" d="M65 280H235" stroke-width="28"/>
+<path class="o" stroke-width="7" d="M215 195V365"/><rect class="f lv1" x="190" y="170" width="45" height="26" rx="8"/><rect class="f lv2" x="190" y="364" width="45" height="26" rx="8"/>
+<rect class="f" x="230" y="165" width="830" height="230" rx="6"/>
+<rect class="f" x="890" y="105" width="220" height="55" rx="22"/><path class="tr trh" d="M900 132H1100" stroke-width="40"/>
+<rect class="f" x="890" y="400" width="220" height="55" rx="22"/><path class="tr trh" d="M900 427H1100" stroke-width="40"/>
+<path class="sh" d="M1000 160V400"/>
+<rect class="f" x="270" y="245" width="60" height="70" rx="12"/><rect class="f" x="340" y="248" width="60" height="64" rx="8"/>
+<g class="eng"><rect class="e" x="420" y="220" width="130" height="120" rx="8"/></g>
+<rect class="r" x="598" y="240" width="125" height="105"/><rect class="a" x="775" y="250" width="105" height="85"/>
+<g transform="translate(570 365)"><use href="#pu" transform="scale(1.3)"/></g><g transform="translate(660 372)"><use href="#pu"/></g><g transform="translate(828 372)"><use href="#pu"/></g>
+<path class="bt1" d="M570 350H660M570 380H660"/><path class="bt2" d="M570 372H828M570 402H828"/>
+<rect class="f" x="590" y="425" width="140" height="22"/><path class="gd" d="M545 335H870V420H545Z"/>
+</svg></div><ol class="key" id="kt"></ol></section>
+
+<section id="v6"><h2>৬. গিয়ার, ক্লাচ ও পাওয়ার প্রবাহ</h2><p class="note">উপরের নিয়ন্ত্রণ অনুযায়ী পুলি ঘোরে, বেল্ট চলে। ক্লাচ টানলেই মিল চালু হয়।</p>
+<div class="view"><svg id="s6" viewBox="0 0 1200 660" role="img" aria-label="পাওয়ার প্রবাহ">
+<defs><marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker></defs>
+<rect class="e" x="40" y="250" width="200" height="120" rx="8"/><text class="b w" x="140" y="302">ডিজেল ইঞ্জিন</text><text class="w s" x="140" y="330">১২–১৬ HP, মূল পুলি</text>
+<rect class="r" x="560" y="60" width="240" height="100" rx="8"/><text class="b w" x="680" y="105">ধান ভাঙার মিল</text><text class="s w" x="680" y="132">বেল্ট ১ (বাদামি)</text>
+<rect class="a" x="560" y="270" width="240" height="100" rx="8"/><text class="b w" x="680" y="315">আটা ভাঙার মিল</text><text class="s w" x="680" y="342">বেল্ট ২ (বেগুনি)</text>
+<rect class="f" x="560" y="480" width="240" height="110" rx="8"/><text class="b w" x="680" y="522">গিয়ারবক্স</text><text class="s w" x="680" y="550">শুধু সামনে ও পেছনে (২টি)</text>
+<rect class="f" x="880" y="480" width="280" height="110" rx="8"/><text class="b w" x="1020" y="522">ডিফারেনশিয়াল</text><text class="s w" x="1020" y="550">পেছনের চাকা ঘোরে</text>
+<g transform="translate(380 110)"><g class="pj1"><use href="#pu" transform="scale(1.6)"/></g></g>
+<g transform="translate(380 320)"><g class="pj2"><use href="#pu" transform="scale(1.6)"/></g></g>
+<path class="bt1" d="M240 270L350 128M410 110H555"/><path class="bt2" d="M240 330H345M415 320H555"/>
+<path class="sh" marker-end="url(#ar)" d="M140 370V535H555M800 535H875"/>
+<text class="b w" x="380" y="180">ক্লাচ জকি পুলি ১ (ধান)</text><text class="b w" x="380" y="390">ক্লাচ জকি পুলি ২ (আটা)</text>
+<text class="b" x="40" y="460">গিয়ার শিফটার লিভার</text><text class="s" x="40" y="484">হাতের কাছে, গাড়ি চালাতে</text>
+<rect class="o" x="840" y="60" width="320" height="170" rx="8" stroke-dasharray="6 5"/>
+<text class="b" x="858" y="94">গাড়ি চালানোর সময়</text><text x="858" y="124">১. দুটি ক্লাচ লিভার ছাড়া</text><text x="858" y="152">২. গিয়ার সামনে; থ্রটলে গতি</text><text x="858" y="180">৩. মিল বন্ধ, বেল্ট ঢিলা</text>
+<rect class="o" x="840" y="270" width="320" height="170" rx="8" stroke-dasharray="6 5"/>
+<text class="b" x="858" y="304">মিল চালানোর সময়</text><text x="858" y="334">১. গাড়ি দাঁড় করান</text><text x="858" y="362">২. গিয়ার নিউট্রাল (N)</text><text x="858" y="390">৩. এক বা দুই ক্লাচ লিভার টানুন</text>
+</svg></div></section>
+
+<section id="v7"><style>.tb{width:100%;border-collapse:collapse;background:var(--card);font-size:17px}.tb th,.tb td{border:1px solid var(--grid);padding:6px 10px;text-align:left;vertical-align:top}.tb th{background:var(--steel)}.tb td:nth-child(n+3){white-space:nowrap}.tb tr.t td{font-weight:700;background:var(--steel)}.sv{margin:10px 0 0;padding-left:22px}.sv li{margin:4px 0}</style>
+<h2>৭. বাজেট (বাংলাদেশি টাকা, লক্ষ্য ১,৫০,০০০ এর ভেতরে)</h2><p class="note">নিচের দামগুলো আমার আনুমানিক হিসাব, দোকানের কোটেশন নয়। কেনার আগে আপনার এলাকার বাজারে দর যাচাই করুন।</p>
+<div class="view" style="padding:0"><table class="tb"><tr><th>খাত</th><th>কী নেওয়া হবে</th><th>লক্ষ্য খরচ</th><th>সম্ভাব্য সীমা</th></tr>
+<tr><td>১২ HP ডিজেল ইঞ্জিন</td><td>ব্যবহৃত বা রিকন্ডিশন্ড; ১৬-২০ HP নয়</td><td>৪৫,০০০</td><td>৪০,০০০-৫৫,০০০</td></tr>
+<tr><td>ধান ভাঙার মিল (হপারসহ)</td><td>ছোট হুলার মিল</td><td>১৭,০০০</td><td>১৫,০০০-২২,০০০</td></tr>
+<tr><td>আটা ভাঙার মিল (হপারসহ)</td><td>ছোট পালভারাইজার; চাইলে পরে যোগ</td><td>৯,০০০</td><td>৮,০০০-১৪,০০০</td></tr>
+<tr><td>সামনে-পেছনের ড্রাইভ</td><td>ব্যবহৃত সরল গিয়ারবক্স ও রিভার্স, ডিফারেনশিয়াল</td><td>১২,০০০</td><td>১০,০০০-১৮,০০০</td></tr>
+<tr><td>সামনের চাকা, ফর্ক, হ্যান্ডেল</td><td>ব্যবহৃত বাইক বা ভ্যানের অংশ</td><td>৮,০০০</td><td>৮,০০০-১২,০০০</td></tr>
+<tr><td>পেছনের এক্সেল ও দুই চাকা</td><td>ব্যবহৃত</td><td>১৫,০০০</td><td>১৫,০০০-২২,০০০</td></tr>
+<tr><td>ফ্রেম, ওয়েল্ডিং, পাদানি</td><td>অ্যাঙ্গেল বার, ওয়ার্কশপের মজুরি</td><td>১৪,০০০</td><td>১২,০০০-১৮,০০০</td></tr>
+<tr><td>পুলি, বেল্ট, জকি ক্লাচ</td><td>দুটি ক্লাচ লিভারসহ</td><td>৬,০০০</td><td>৬,০০০-৯,০০০</td></tr>
+<tr><td>সেফটি গার্ড</td><td>লোহার জালি বা পাত</td><td>২,০০০</td><td>২,০০০-৩,০০০</td></tr>
+<tr><td>ট্যাংক, সিট, তার, ছোটখাটো</td><td></td><td>৫,০০০</td><td>৫,০০০-৮,০০০</td></tr>
+<tr><td>অপ্রত্যাশিত খরচ</td><td>প্রায় ৬%</td><td>৮,০০০</td><td>৮,০০০-১২,০০০</td></tr>
+<tr class="t"><td colspan="2">মোট</td><td>১,৪১,০০০</td><td>১,২৯,০০০-১,৯৩,০০০</td></tr></table></div>
+<h2>খরচ বাঁচাতে যা করা হয়েছে ও করতে হবে</h2><ol class="sv">
+<li><b>শুধু ২টি গিয়ার:</b> ৩ গতির গিয়ারবক্সের বদলে সামনে ও পেছনের সরল ড্রাইভ। গতি ঠিক হবে থ্রটল (এক্সিলারেটর) দিয়ে: বেশি চাপলে RPM ও গতি বাড়বে, কম চাপলে আস্তে চলবে।</li>
+<li><b>ব্যবহৃত অংশ:</b> ইঞ্জিন, এক্সেল, চাকা, ফর্ক ব্যবহৃত নিলে সবচেয়ে বেশি সাশ্রয়। ভালো কন্ডিশনের পুরনো পাওয়ার টিলার বা ভ্যানের অংশও কাজে লাগতে পারে।</li>
+<li><b>১২ HP-তেই থাকুন:</b> ১৬-২০ HP এর ইঞ্জিন আরও কয়েক হাজার টাকা বাড়ায় এবং বেশি ডিজেল খায়।</li>
+<li><b>ধাপে ধাপে:</b> প্রথমে ধান মিলসহ গাড়ি বানান (প্রায় ১,৩২,০০০ লক্ষ্য), আয় থেকে পরে আটা মিল যোগ করুন (+৯,০০০)।</li>
+<li><b>সরল ক্লাচ:</b> আলাদা ক্লাচ প্লেট নয়, টেনশনার পুলি (জকি পুলি) দিয়ে বেল্ট টাইট করার ব্যবস্থা।</li>
+<li><b>স্থানীয় ওয়ার্কশপ:</b> একই ওয়ার্কশপে ফ্রেম, ওয়েল্ডিং ও সেফটি গার্ড, এবং মজুরি আগে ঠিক করে নিন।</li></ol>
+<p class="note">চালানোর খরচ: সেপ্টেম্বর ২০২৬ এর খবর অনুযায়ী ডিজেল প্রতি লিটার প্রায় ১৩৫ টাকা। ১২ HP ইঞ্জিন ভারী কাজে ঘণ্টায় ১.৫-২ লিটার খেতে পারে (আমার অনুমান), অর্থাৎ ঘণ্টায় আনুমানিক ২০০-২৭০ টাকা।</p></section>
+<div class="facts">
+<div><b>ইঞ্জিন</b>১২ HP যথেষ্ট; দুই মিল একসাথে চালাতে ১৬–২০ HP ভালো।</div>
+<div><b>হপারের উচ্চতা</b>মাটি থেকে ৪.৫–৫ ফুট। এর বেশি হলে ঢালতে কষ্ট।</div>
+<div><b>ঢালার কৌশল</b>আগে বালতিতে ১০–১৫ কেজি ঢালুন, তারপর হালকা বস্তা একবারে।</div>
+<div><b>চেসিস</b>ভারী U-চ্যানেল বা মোটা অ্যাঙ্গেল বার; পুলি এক সরলরেখায়।</div>
+<div><b>সেফটি</b>ঘূর্ণায়মান বেল্ট ও পুলি লোহার জালি বা পাত দিয়ে ঢাকুন।</div>
+</div>
+</main>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const bn=s=>String(s).replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[d]);
+const D={
+l:[["ধানের হপার","চওড়া ও নিচু মুখ; ২৫–৩০ কেজি ধরে",640,90,660,240],["আটার হপার","আটা/ভুট্টা/মশলা ঢালার মুখ",830,150,825,300],["ধান ভাঙার মিল","চাল ও কুঁড়া আলাদা করে",470,90,610,380],["আটা ভাঙার মিল","গম, ভুট্টা, মরিচ, হলুদ ভাঙে",960,250,862,430],["ডিজেল ইঞ্জিন","১২–১৬ HP, গাড়ির মাঝখানে",400,200,470,395],["ফ্লাইহুইল ও মূল পুলি","দুই বেল্টের শক্তির উৎস",560,150,570,385],["জ্বালানি ট্যাংক","ইঞ্জিনের সামনে",330,310,385,400],["সিট ও চালক","চালকের খোলা সিট",260,330,295,428],["হ্যান্ডেলবার ও লিভার","গিয়ার শিফটার ও দুটি ক্লাচ লিভার (টানলে নীল)",110,230,150,330],["সেফটি গার্ড (লাল ড্যাশ)","ঘূর্ণায়মান বেল্ট ও পুলি ঢাকা",540,640,540,478],["ভাঁজ করা পাদানি","ধান ঢালার সময় নামিয়ে দাঁড়ান; মাটি থেকে ≈১–১.৫ ফুট",660,640,662,496],["চাল ও কুঁড়ার আউটপুট","বালতি বা বস্তায় সংগ্রহ",720,640,735,555],["আটার আউটপুট","নিচে বস্তা বা পাত্র",820,640,815,555],["ইঞ্জিন-গিয়ারবক্স ও ড্রাইভ শ্যাফট","শুধু সামনে ও পেছনের ২টি গিয়ার; মিল চালাতে নিউট্রাল",470,640,470,536],["পেছনের চাকা ও ডিফারেনশিয়াল","গাড়ি চালানোর শক্তি",1000,640,1000,540]],
+t:[["সামনের চাকা","একটি চাকা",110,70,150,265],["হ্যান্ডেলবার ও ক্লাচ লিভার","ডানে ও বামে একটি করে (টানলে নীল)",215,70,215,172],["সিট","চালকের জায়গা",300,70,300,245],["জ্বালানি ট্যাংক","",370,70,370,248],["ডিজেল ইঞ্জিন","১২–১৬ HP",485,70,485,222],["ধান ভাঙার মিল","হপারসহ; মাঝে",660,70,660,242],["আটা ভাঙার মিল","হপারসহ; একদম পেছনে",828,70,828,252],["বেল্ট ১ (বাদামি)","ইঞ্জিন → ধান মিল",560,520,610,352],["বেল্ট ২ (বেগুনি)","ইঞ্জিন → আটা মিল",760,520,760,402],["সেফটি গার্ড","বেল্ট ও পুলির উপর জালি",900,520,865,405],["ভাঁজ করা পাদানি","চালকের পাশে",660,520,660,437],["পেছনের চাকা","দুটি; ডিফারেনশিয়াল এক্সেলে",1000,70,1000,108],["পেছনের এক্সেল","ডিফারেনশিয়ালসহ",1090,520,1000,300]],
+b:[["ধানের হপার","ঢালার মুখ ৪.৫–৫ ফুটে",400,100,400,200],["আটার হপার","ধান হপারের সামনে নিচু",650,250,500,320],["ধান ভাঙার মিল","পেছনে মাঝখানে",150,250,330,380],["আটা ভাঙার মিল","সামনে, ছোট মিল",650,350,460,440],["পেছনের বাম চাকা","পেছনে মোট দুটি চাকা",97,330,97,430],["পেছনের ডান চাকা","",703,330,703,430],["ভাঁজ করা পাদানি","ধান ঢালার পাশে",740,420,760,500],["চাল আউটপুট","বাম চুট",230,650,300,570],["আটা আউটপুট","মাঝের চুট ও বস্তা",400,650,400,570],["কুঁড়া আউটপুট","ডান চুট",570,650,500,570]],
+f:[["পেছনের হপার","ডটেড = পেছনে",400,70,400,240],["বাম ক্লাচ লিভার","ধান মিল চালু/বন্ধ",140,220,220,320],["ডান ক্লাচ লিভার","আটা মিল চালু/বন্ধ",660,220,580,320],["হ্যান্ডেলবার","সামনের চাকা ঘোরায়",400,250,330,320],["হেডলাইট","",520,410,420,372],["ডিজেল ইঞ্জিন","মাঝ বরাবর",560,500,470,440],["সামনের চাকা","একটি",400,650,400,590],["পেছনের চাকা","দুই পাশে",112,650,112,560]]};
+function build(svg,data,mir,ul){let h="",c="";data.forEach((d,i)=>{const n=bn(i+1),X=v=>mir?1200-v:v;
+h+=`<path class="l" d="M${X(d[2])} ${d[3]}L${X(d[4])} ${d[5]}"/><circle cx="${X(d[4])}" cy="${d[5]}" r="4" fill="var(--hl)"/>`;
+c+=`<g><circle cx="${X(d[2])}" cy="${d[3]}" r="17" fill="var(--hl)" stroke="var(--card)" stroke-width="2"/><text class="cn" x="${X(d[2])}" y="${d[3]+6}">${n}</text></g>`;
+if(ul&&!$("#"+ul).dataset.f)$("#"+ul).insertAdjacentHTML("beforeend",`<li><i>${n}</i><div><b>${d[0]}</b><span>${d[1]}</span></div></li>`)});
+if(ul)$("#"+ul).dataset.f=1;
+svg.insertAdjacentHTML("beforeend",h+c+`<text class="hud" x="20" y="32"></text>`)}
+// right side: mirrored copy of the left drawing
+$("#sdr").appendChild($("#sd").cloneNode(true));
+function side(svg,m,y0){const X=v=>m?1200-v:v;
+svg.insertAdjacentHTML("beforeend",`<path class="dm" d="M${X(1150)} 185V600M${X(1150)-12} 185H${X(1150)+12}M${X(1150)-12} 600H${X(1150)+12}"/><path class="dm" stroke-dasharray="6 5" d="M${m?465:735} 185H${X(1150)}"/><text class="d" transform="translate(${X(1132)} 392) rotate(-90)" text-anchor="middle">হপারের মুখ ≈ ৪.৫–৫ ফুট</text>`+parts(m,y0,[60,420,430,1110]))}
+function parts(m,y,a){const X=v=>m?1200-v:v,t=(x1,x2,s)=>`<path class="dm" d="M${X(x1)} ${y}H${X(x2)}M${X(x1)} ${y-8}V${y+8}M${X(x2)} ${y-8}V${y+8}"/><text class="d w" x="${X((x1+x2)/2)}" y="${y+26}">${s}</text>`;
+return t(a[0],a[1],"১ম অংশ: চালকের সামনের অংশ")+t(a[2],a[3],"২য় অংশ: পেছনের মেশিন প্ল্যাটফর্ম")}
+side($("#s1"),0,672);side($("#s2"),1,672);
+build($("#s1"),D.l,0,"kl");build($("#s2"),D.l,1,"kr");build($("#s3"),D.f,0,"kf");build($("#s4"),D.b,0,"kb");build($("#s5"),D.t,0,"kt");
+$("#s5").insertAdjacentHTML("beforeend",parts(0,575,[55,235,245,1110]));
+$("#kr").innerHTML=$("#kl").innerHTML;
+$("#s6").insertAdjacentHTML("beforeend",`<text class="hud" x="20" y="32"></text>`);
+// ---- tabs, zoom
+const T=[["v1","বাম পাশ"],["v2","ডান পাশ"],["v3","সামনে"],["v4","পেছন"],["v5","উপর"],["v6","গিয়ার ও ক্লাচ"],["v7","বাজেট (টাকায়)"]],tabs=$("#tabs");
+function show(id){T.forEach(([i],k)=>{$("#"+i).classList.toggle("on",i===id);tabs.children[k].setAttribute("aria-selected",i===id)});try{history.replaceState(null,"","#"+id)}catch(e){}}
+T.forEach(([i,n])=>{const b=document.createElement("button");b.textContent=n;b.setAttribute("role","tab");b.onclick=()=>show(i);tabs.appendChild(b)});
+$("#z").oninput=e=>{const v=e.target.value;$$(".view svg").forEach(s=>s.style.width=v+"%");$("#zv").textContent=bn(v)+"%"};
+// ---- simulator state
+const S={eng:0,thr:30,g:"N",cr:0,cf:0,rpm:0,spd:0},GR={N:0,F:.7,R:-.2};
+let tm=[];const stopDemo=()=>{tm.forEach(clearTimeout);tm=[];$("#bD").setAttribute("aria-pressed","false")};
+function say(t,w){const m=$("#msg");m.textContent=t;m.className=w?"w":""}
+function sync(){$("#bE").setAttribute("aria-pressed",!!S.eng);$("#bE").textContent=S.eng?"ইঞ্জিন বন্ধ করুন":"ইঞ্জিন স্টার্ট";
+$("#bR").setAttribute("aria-pressed",!!S.cr);$("#bF").setAttribute("aria-pressed",!!S.cf);
+$$("#gears button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.g===S.g));
+$$(".lv1").forEach(e=>e.style.fill=S.cr?"var(--hl)":"");$$(".lv2").forEach(e=>e.style.fill=S.cf?"var(--hl)":"");
+$("#thv").textContent=bn(S.thr)+"%"}
+function eng(){S.eng=S.eng?0:1;sync();say(S.eng?"ইঞ্জিন চালু। গিয়ার N, ক্লাচ ছাড়া। এখন গিয়ার দিয়ে চলুন বা ক্লাচ টেনে মিল চালান।":"ইঞ্জিন বন্ধ। সব থেমে আসছে।")}
+function gear(g){if(S.cr||S.cf)return say("আগে ক্লাচ লিভার ছাড়ুন, তারপর গিয়ার বদলান।",1),sync();
+if((g==="R"&&S.spd>1)||(g==="F"&&S.spd<-1))return say("আগে গাড়ি থামান, তারপর সামনে/পেছনের গিয়ার বদলান।",1);
+S.g=g;sync();say(g==="N"?"নিউট্রাল: চাকায় শক্তি নেই। এখন মিল চালানো যাবে।":g==="R"?"পেছনের গিয়ার: থ্রটল দিলে গাড়ি আস্তে পেছনে যাবে।":"সামনের গিয়ার: থ্রটল যত বেশি চাপবেন, গাড়ি তত দ্রুত চলবে।")}
+function clutch(k){const key=k?"cf":"cr",nm=k?"আটা":"ধান";
+if(S.g!=="N"&&!S[key])return say("গাড়ি দাঁড় করিয়ে গিয়ার N (নিউট্রাল) করুন, তারপর ক্লাচ টানুন।",1);
+S[key]=S[key]?0:1;sync();say(S[key]?(S.eng?nm+" মিল চালু। বেল্ট টাইট হয়েছে।":"ক্লাচ টানা, কিন্তু ইঞ্জিন বন্ধ। আগে ইঞ্জিন স্টার্ট দিন।"):nm+" মিলের ক্লাচ ছাড়া: বেল্ট ঢিলা, মিল বন্ধ।",S[key]&&!S.eng)}
+$("#bE").onclick=()=>{stopDemo();eng()};
+$("#bR").onclick=()=>{stopDemo();clutch(0)};$("#bF").onclick=()=>{stopDemo();clutch(1)};
+$("#thr").oninput=e=>{stopDemo();S.thr=+e.target.value;sync()};
+["N","F","R"].forEach(g=>{const b=document.createElement("button");b.textContent={N:"নিউট্রাল",F:"সামনে",R:"পেছনে"}[g];b.dataset.g=g;b.setAttribute("aria-pressed",g==="N");b.onclick=()=>{stopDemo();gear(g)};$("#gears").appendChild(b)});
+$("#bD").onclick=()=>{if(tm.length)return stopDemo(),say("ডেমো বন্ধ।");$("#bD").setAttribute("aria-pressed","true");
+const st=[[0,()=>{if(!S.eng)eng()}],[1800,()=>{S.thr=15;sync();gear("F")}],[4500,()=>{S.thr=50;sync()}],[7500,()=>{S.thr=90;sync()}],[10000,()=>{S.thr=10;sync()}],[12000,()=>gear("N")],[13500,()=>{S.thr=40;sync();clutch(0)}],[16500,()=>clutch(1)],[21000,()=>{clutch(0);clutch(1)}],[22500,()=>{eng();stopDemo();say("ডেমো শেষ।")}]];
+st.forEach(([t,f])=>tm.push(setTimeout(f,t)));say("অটো ডেমো চলছে: স্টার্ট → সামনের গিয়ার (থ্রটল কম থেকে বেশি) → নিউট্রাল → ধান মিল → দুটো একসাথে → বন্ধ।")};
+// ---- animation loop
+const W=$$(".wsp"),FW=$$(".fw"),PR=$$(".pr,.pj1"),PF=$$(".pf,.pj2"),B1=$$(".bt1"),B2=$$(".bt2"),SH=$$(".sh"),GN=$$(".gnd"),TR=$$(".tr"),HU=$$(".hud");
+let last=0,wa=0,fa=0,ra=0,fl=0,go=0,o1=0,o2=0,os=0,txt="";
+function rot(a,v){a.forEach(e=>e.setAttribute("transform","rotate("+v+")"))}
+function tick(t){const dt=Math.min(.05,(t-last)/1e3||0);last=t;
+const drive=S.eng&&S.g!=="N"&&!S.cr&&!S.cf,rice=S.eng&&S.cr&&S.g==="N",flr=S.eng&&S.cf&&S.g==="N";
+S.rpm+=((S.eng?700+S.thr*20:0)-S.rpm)*Math.min(1,dt*2.5);if(!S.eng&&S.rpm<5)S.rpm=0;
+S.spd+=((drive?GR[S.g]*30*(.1+.9*S.thr/100):0)-S.spd)*Math.min(1,dt*(drive?1.2:.5));if(Math.abs(S.spd)<.05)S.spd=0;
+wa=(wa+S.spd*dt*12)%360;fa=(fa+S.rpm*dt*.15)%360;if(rice)ra=(ra+S.rpm*dt*.12)%360;if(flr)fl=(fl+S.rpm*dt*.12)%360;
+go-=S.spd*dt*22;if(rice)o1-=S.rpm*dt*.03;if(flr)o2-=S.rpm*dt*.03;if(S.spd)os-=S.spd*dt*6;
+rot(W,wa);rot(FW,fa);rot(PR,ra);rot(PF,fl);
+B1.forEach(e=>e.style.strokeDashoffset=o1);B2.forEach(e=>e.style.strokeDashoffset=o2);SH.forEach(e=>e.style.strokeDashoffset=os);
+GN.forEach(e=>e.style.strokeDashoffset=go*+e.dataset.g);TR.forEach(e=>e.style.strokeDashoffset=-go*.6);
+const c=document.body.classList;c.toggle("on-e",S.rpm>20);c.toggle("on-r",rice);c.toggle("on-f",flr);
+const sp=Math.round(Math.abs(S.spd)),r=Math.round(S.rpm/10)*10;
+const h=`ইঞ্জিন ${S.eng?"চালু":"বন্ধ"} | গিয়ার ${{N:"নিউট্রাল",F:"সামনে",R:"পেছনে"}[S.g]} | গতি ${bn(sp)} কিমি/ঘণ্টা${S.spd<-.5?" (পেছনে)":""} | RPM ${bn(r)} | ধান মিল ${rice?"চলছে":"বন্ধ"} | আটা মিল ${flr?"চলছে":"বন্ধ"}`;
+if(h!==txt){txt=h;$("#hudline").textContent=h;HU.forEach(e=>e.textContent=h)}
+$("#rbi").style.width=Math.min(100,S.rpm/27)+"%";requestAnimationFrame(tick)}
+const hh=location.hash.slice(1);show(T.some(t=>t[0]===hh)?hh:"v1");sync();say("ইঞ্জিন বন্ধ। উপরে \"ইঞ্জিন স্টার্ট\" চাপুন, বা \"অটো ডেমো\" দিয়ে সব একবারে দেখুন।");
+requestAnimationFrame(tick);
+</script>
+</body>
+</html>
